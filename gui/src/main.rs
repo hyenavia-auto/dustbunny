@@ -57,11 +57,14 @@ fn fmt_bytes(b: u64) -> String {
 
 fn human_ago(secs: u64) -> String {
     let d = core::now().saturating_sub(secs);
+    let n = |v: u64, unit: &str| {
+        if v == 1 { format!("1 {unit} ago") } else { format!("{v} {unit}s ago") }
+    };
     match d {
         0..=90 => "just now".into(),
-        91..=5400 => format!("{} minutes ago", d / 60),
-        5401..=172_800 => format!("{} hours ago", d / 3600),
-        _ => format!("{} days ago", d / 86_400),
+        91..=5400 => n(d / 60, "minute"),
+        5401..=172_800 => n(d / 3600, "hour"),
+        _ => n(d / 86_400, "day"),
     }
 }
 
