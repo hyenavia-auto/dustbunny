@@ -82,7 +82,9 @@ Never touched:
 
 ## Technical decisions
 
-- Crates: `jwalk` (parallel walk), `trash` (safe delete), `sysinfo` (volume info), `eframe`/`egui` (GUI), `serde`/`toml` (rules), `blake3` (not used in v1, reserved)
+- Crates: `trash` (safe delete), `sysinfo` (not used — `GetDiskFreeSpaceExW` via `kernel32` is enough), `eframe`/`egui` (GUI, `glow` backend), `serde`/`toml` (rules)
+- Walking is plain `std::fs::read_dir` recursion: `jwalk` silently skips paths over 260 chars, std converts them to `\\?\`. Single-threaded; a 917k-entry temp tree scans in ~69 s.
+- Per-entry size uses `DirEntry::metadata()` (no extra syscall), not `fs::symlink_metadata`
 - Scan streams results; progress with cancel button
 - Sizes: allocated size via `GetFileInformationByHandleEx` where practical; label results "estimated" if using logical length
 - Scan result cache: `%LOCALAPPDATA%\Dustbunny\scan.json` — reopening is instant
