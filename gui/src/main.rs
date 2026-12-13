@@ -62,8 +62,8 @@ fn human_ago(secs: u64) -> String {
     };
     match d {
         0..=90 => "just now".into(),
-        91..=5400 => n(d / 60, "minute"),
-        5401..=172_800 => n(d / 3600, "hour"),
+        91..=3599 => n(d / 60, "minute"),
+        3600..=86_399 => n(d / 3600, "hour"),
         _ => n(d / 86_400, "day"),
     }
 }
@@ -347,4 +347,21 @@ fn main() -> eframe::Result<()> {
         ..Default::default()
     };
     eframe::run_native("Dustbunny", opts, Box::new(|cc| Ok(Box::new(App::new(cc)))))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::human_ago;
+
+    #[test]
+    fn speaks_english_not_a_template() {
+        let now = super::core::now();
+        assert_eq!(human_ago(now), "just now");
+        assert_eq!(human_ago(now - 60), "just now"); // under 90s reads better as "just now"
+        assert_eq!(human_ago(now - 100), "1 minute ago");
+        assert_eq!(human_ago(now - 240), "4 minutes ago");
+        assert_eq!(human_ago(now - 3600), "1 hour ago");
+        assert_eq!(human_ago(now - 7200), "2 hours ago");
+        assert_eq!(human_ago(now - 86_400), "1 day ago");
+    }
 }
