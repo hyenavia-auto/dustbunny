@@ -1,0 +1,11 @@
+[package]
+name = "dustbunny"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+dustbunny-core = { path = "../core" }
+# glow (OpenGL) instead of the default wgpu backend: a fraction of the build time
+# and dependencies, and Intel HD 620 is fine with it.
+eframe = { version = "0.38", default-features = false, features = ["glow", "default_fonts"] }

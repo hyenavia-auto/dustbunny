@@ -1,0 +1,66 @@
+# Dustbunny rules. Tier decides how the app talks about an item:
+#   safe    = checked by default, no downside
+#   caution = unchecked by default, usable but costs something
+#   never   = never offered to the user (kept here as documentation)
+# Copy this file to %LOCALAPPDATA%\Dustbunny\rules.toml to add your own rules.
+
+[[rule]]
+id = "windows-temp"
+label = "Windows temporary files"
+note = "Files Windows and other apps leave behind. Safe to remove."
+tier = "safe"
+default_checked = true
+kind = "children"
+paths = ["%TEMP%", "%LOCALAPPDATA%\\Temp", "C:\\Windows\\Temp"]
+
+[[rule]]
+id = "recycle-bin"
+label = "Recycle Bin"
+note = "Anything in the Recycle Bin is already deleted; this makes it final."
+tier = "safe"
+default_checked = true
+kind = "children"
+paths = ["C:\\$Recycle.Bin"]
+
+[[rule]]
+id = "browser-cache"
+label = "Browser caches"
+note = "Web pages reload slower the first time after this. No passwords or history are touched."
+tier = "safe"
+default_checked = true
+kind = "children"
+paths = [
+  "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\Default\\Cache",
+  "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\Default\\Code Cache",
+  "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\Default\\Cache",
+  "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\Default\\Cache",
+  "%LOCALAPPDATA%\\Mozilla\\Firefox\\Profiles\\*\\cache2",
+]
+
+[[rule]]
+id = "update-leftovers"
+label = "Leftover update files"
+note = "Downloaded Windows updates that are already installed. Needs administrator to remove fully."
+tier = "safe"
+default_checked = true
+kind = "children"
+paths = ["C:\\Windows\\SoftwareDistribution\\Download"]
+
+[[rule]]
+id = "crash-dumps"
+label = "Crash reports"
+note = "Diagnostic dumps from apps that crashed. Only useful to a developer debugging that app."
+tier = "safe"
+default_checked = true
+kind = "children"
+paths = ["%LOCALAPPDATA%\\CrashDumps"]
+
+[[rule]]
+id = "dev-caches"
+label = "Developer caches"
+note = "Rebuilt automatically, but your projects will be slow to start once."
+tier = "caution"
+default_checked = false
+kind = "named"
+names = ["node_modules", ".gradle", ".pub-cache", ".nuxt", ".next"]
+roots = ["%USERPROFILE%"]
