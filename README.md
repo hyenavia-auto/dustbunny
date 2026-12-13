@@ -4,6 +4,13 @@ Finds files your PC does not need, and removes them — to the Recycle Bin, not 
 
 Windows-only, written in Rust, MIT licensed.
 
+## Status
+
+v0.1. Scanning is verified against a real 917k-file tree (20.5 GB found on the
+author's machine). Deletion is covered by unit tests that move a file to the
+Recycle Bin and write the batch log; the full GUI clean run has not been
+exercised end-to-end yet, so treat this as early software.
+
 ## What it does
 
 - Windows temporary files
